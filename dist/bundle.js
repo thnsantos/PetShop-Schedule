@@ -258,6 +258,14 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.schedule {
   height: 1rem;
 }
 
+.schedule-period-afternoon .period-heading img {
+  filter: sepia(1) saturate(3) hue-rotate(350deg) brightness(1.15);
+}
+
+.schedule-period-night .period-heading img {
+  filter: sepia(1) saturate(4) hue-rotate(5deg) brightness(1.2);
+}
+
 .appointments {
   width: 100%;
   list-style: none;
@@ -276,17 +284,20 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.schedule {
   display: flex;
   align-items: center;
   gap: 0.3rem;
+  min-width: 0;
 }
 
 .appointment-customer strong {
   color: var(--content-primary);
   font: var(--tx-lb-small);
+  white-space: nowrap;
 }
 
 .appointment-customer span,
 .appointment-service {
   color: var(--content-secondary);
   font: var(--tx-p-small);
+  min-width: 0;
 }
 
 .appointments time {
@@ -415,7 +426,90 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.schedule {
 .schedule > button:focus-visible {
   outline: 5px solid var(--content-primary);
   outline-offset: 5px;
-}`, "",{"version":3,"sources":["webpack://./src/styles/style.css"],"names":[],"mappings":"AAAA;;EAEE,aAAa;EACb,sBAAsB;EACtB,UAAU;;EAEV,mBAAmB;EACnB,wBAAwB;EACxB,gBAAgB;EAChB,mBAAmB;EACnB,oBAAoB;;AAEtB;;AAEA;;EAEE,aAAa;EACb,sBAAsB;EACtB,MAAM;EACN,8BAA8B;;EAE9B,gBAAgB;EAChB,WAAW;EACX,oCAAoC;EACpC,qBAAqB;;AAEvB;;AAEA;EACE,aAAa;EACb,8BAA8B;EAC9B,mBAAmB;EACnB,uBAAuB;EACvB,uBAAuB;EACvB,oBAAoB;EACpB,0CAA0C;AAC5C;;AAEA;EACE,aAAa;EACb,mBAAmB;EACnB,WAAW;AACb;;AAEA;EACE,WAAW;EACX,YAAY;AACd;;AAEA;EACE,WAAW;EACX,gBAAgB;AAClB;;AAEA;EACE,aAAa;EACb,kEAAkE;EAClE,mBAAmB;EACnB,SAAS;EACT,iBAAiB;EACjB,oBAAoB;AACtB;;AAEA;EACE,aAAa;EACb,mBAAmB;EACnB,WAAW;AACb;;AAEA;EACE,6BAA6B;EAC7B,wBAAwB;AAC1B;;AAEA;;EAEE,+BAA+B;EAC/B,uBAAuB;AACzB;;AAEA;EACE,6BAA6B;EAC7B,wBAAwB;AAC1B;;AAEA;EACE,SAAS;EACT,uBAAuB;EACvB,+BAA+B;EAC/B,oBAAoB;EACpB,eAAe;EACf,4BAA4B;AAC9B;;AAEA;EACE,6BAA6B;AAC/B;;AAEA;EACE,kCAAkC;EAClC,mBAAmB;AACrB;;AAEA;EACE,mCAAmC;EACnC,gBAAgB;EAChB,WAAW;;EAEX,mBAAmB;EACnB,aAAa;EACb,8BAA8B;EAC9B,mBAAmB;AACrB;;AAEA;EACE,aAAa;EACb,mBAAmB;EACnB,WAAW;;AAEb;;AAEA;;EAEE,YAAY;EACZ,YAAY;;EAEZ,qCAAqC;EACrC,+BAA+B;EAC/B,oCAAoC;EACpC,mCAAmC;EACnC,oBAAoB;;EAEpB,yDAA8E;EAC9E,4BAA4B;EAC5B,mCAAmC;EACnC,uBAAuB;EACvB,qBAAqB;AACvB;;AAEA;EACE,UAAU;EACV,eAAe;AACjB;;AAEA;EACE,aAAa;EACb,mBAAmB;EACnB,WAAW;;EAEX,kBAAkB;AACpB;;AAEA;;EAEE,WAAW;EACX,kBAAkB;EAClB,cAAc;EACd,QAAQ;EACR,aAAa;EACb,cAAc;EACd,yDAA6C;EAC7C,4BAA4B;EAC5B,2BAA2B;EAC3B,wBAAwB;EACxB,oBAAoB;;AAEtB;;AAEA;EACE,kBAAkB;EAClB,UAAU;EACV,WAAW;EACX,UAAU;EACV,YAAY;EACZ,gBAAgB;EAChB,sBAAsB;EACtB,mBAAmB;EACnB,SAAS;AACX;;AAEA;EACE,oBAAoB;EACpB,qBAAqB;EACrB,iCAAiC;EACjC,SAAS;EACT,qBAAqB;EACrB,qCAAqC;EACrC,eAAe;EACf,gBAAgB;;EAEhB,oDAAoD;AACtD;;AAEA;EACE,uBAAuB;EACvB,4DAA4D;AAC9D;;AAEA;EACE,uBAAuB;EACvB,4DAA4D;AAC9D;;AAEA;EACE,yCAAyC;EACzC,mBAAmB;AACrB","sourcesContent":[".schedule {\r\n\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: .5rem;\r\n  \r\n  align-items: center;\r\n  width: calc(100% - 2rem);\r\n  max-width: 44rem;\r\n  margin-inline: auto;\r\n  padding-block: 1rem ;\r\n  \r\n}\r\n\r\n.schedule-period {\r\n  \r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 0;\r\n  justify-content: space-between;\r\n\r\n  padding: 1.25rem;\r\n  width: 100%;\r\n  background-color: var(--bg-tertiary);\r\n  border-radius: 0.5rem;\r\n  \r\n}\r\n\r\n.period-heading {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  margin-inline: -1.25rem;\r\n  padding-inline: 1.25rem;\r\n  padding-bottom: 1rem;\r\n  border-bottom: 1px solid var(--bd-divisor);\r\n}\r\n\r\n.period-heading h2 {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 0.5rem;\r\n}\r\n\r\n.period-heading img {\r\n  width: 1rem;\r\n  height: 1rem;\r\n}\r\n\r\n.appointments {\r\n  width: 100%;\r\n  list-style: none;\r\n}\r\n\r\n.appointments li {\r\n  display: grid;\r\n  grid-template-columns: 3.5rem minmax(0, 1.3fr) minmax(0, 1fr) auto;\r\n  align-items: center;\r\n  gap: 1rem;\r\n  padding-top: 2rem;\r\n  padding-bottom: 1rem;\r\n}\r\n\r\n.appointment-customer {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 0.3rem;\r\n}\r\n\r\n.appointment-customer strong {\r\n  color: var(--content-primary);\r\n  font: var(--tx-lb-small);\r\n}\r\n\r\n.appointment-customer span,\r\n.appointment-service {\r\n  color: var(--content-secondary);\r\n  font: var(--tx-p-small);\r\n}\r\n\r\n.appointments time {\r\n  color: var(--content-primary);\r\n  font: var(--tx-lb-small);\r\n}\r\n\r\n.remove-appointment {\r\n  border: 0;\r\n  background: transparent;\r\n  color: var(--content-secondary);\r\n  font: var(--tx-link);\r\n  cursor: pointer;\r\n  transition: color 150ms ease;\r\n}\r\n\r\n.remove-appointment:hover {\r\n  color: var(--content-primary);\r\n}\r\n\r\n.remove-appointment:focus-visible {\r\n  outline: 2px solid var(--bd-brand);\r\n  outline-offset: 3px;\r\n}\r\n\r\n.schedule > header {\r\n  /* o \">\" significa \"Filho direto\" */\r\n  max-width: 44rem;\r\n  width: 100%;\r\n\r\n  padding-block: 15px;\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n}\r\n\r\n.schedule-date {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 0.5rem;\r\n\r\n}\r\n\r\n.schedule-date input {\r\n\r\n  width: 170px;\r\n  height: 48px;\r\n\r\n  font: 400 16px/24px var(--font-inter);\r\n  color: var(--content-secondary);\r\n  background-color: var(--bg-official);\r\n  border: 1px solid var(--bd-primary);\r\n  border-radius: .5rem;\r\n\r\n  background-image: url(\"../assets/Calendar-Minimalistic--Streamline-Solar.png\");\r\n  background-repeat: no-repeat;\r\n  background-position: 0.75rem center;\r\n  background-size: 1.2rem;\r\n  padding-left: 2.25rem;\r\n}\r\n\r\n.schedule-date input::-webkit-calendar-picker-indicator {\r\n  opacity: 0;\r\n  cursor: pointer;\r\n}\r\n\r\n.date-picker {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 0.5rem;\r\n\r\n  position: relative;\r\n}\r\n\r\n.date-picker::after {\r\n\r\n  content: \"\";\r\n  position: absolute;\r\n  right: 0.92rem;\r\n  top: 40%;\r\n  width: 0.9rem;\r\n  height: 0.9rem;\r\n  background-image: url(\"../assets/Vector.png\");\r\n  background-repeat: no-repeat;\r\n  background-position: center;\r\n  background-size: contain;\r\n  pointer-events: none;\r\n  \r\n}\r\n\r\n.visually-hidden {\r\n  position: absolute;\r\n  width: 1px;\r\n  height: 1px;\r\n  padding: 0;\r\n  margin: -1px;\r\n  overflow: hidden;\r\n  clip: rect(0, 0, 0, 0);\r\n  white-space: nowrap;\r\n  border: 0;\r\n}\r\n\r\n.schedule > button {\r\n  align-self: flex-end;\r\n  padding: 0.75rem 1rem;\r\n  background-color: var(--bg-brand);\r\n  border: 0;\r\n  border-radius: 0.5rem;\r\n  font: 700 16px/24px var(--font-inter);\r\n  cursor: pointer;\r\n  margin-top: 10px;\r\n\r\n  transition: filter 150ms ease, box-shadow 150ms ease;\r\n}\r\n\r\n.schedule > button:hover {\r\n  filter: brightness(1.1);\r\n  box-shadow: 0 0 8px var(--bg-brand), 0 0 2px var(--bg-brand);\r\n}\r\n\r\n.schedule > button:active {\r\n  filter: brightness(1.1);\r\n  box-shadow: 0 0 8px var(--bg-brand), 0 0 2px var(--bg-brand);\r\n}\r\n\r\n.schedule > button:focus-visible {\r\n  outline: 5px solid var(--content-primary);\r\n  outline-offset: 5px;\r\n}"],"sourceRoot":""}]);
+}
+
+@media (max-width: 640px) {
+  .schedule {
+    width: calc(100% - 1.25rem);
+  }
+
+  .schedule > header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .schedule-heading p {
+    max-width: 22rem;
+  }
+
+  .schedule-date,
+  .date-picker {
+    width: 100%;
+  }
+
+  .schedule-date input {
+    width: 100%;
+  }
+
+  .appointments li {
+    grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+    gap: 0.25rem 0.75rem;
+    padding-top: 1.25rem;
+  }
+
+  .appointments time {
+    grid-row: 1 / 3;
+  }
+
+  .appointment-customer {
+    grid-column: 2;
+  }
+
+  .appointment-service {
+    grid-column: 2;
+  }
+
+  .remove-appointment {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+
+  .schedule > button {
+    align-self: stretch;
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .schedule-period {
+    padding-inline: 1rem;
+  }
+
+  .period-heading {
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+  }
+
+  .appointments li {
+    grid-template-columns: 3rem minmax(0, 1fr);
+  }
+
+  .appointment-customer,
+  .appointment-service {
+    grid-column: 2;
+  }
+
+  .remove-appointment {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: start;
+  }
+
+  .schedule-date input {
+    height: 44px;
+  }
+}`, "",{"version":3,"sources":["webpack://./src/styles/style.css"],"names":[],"mappings":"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","sourcesContent":[".schedule {\r\n\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: .5rem;\r\n  \r\n  align-items: center;\r\n  width: calc(100% - 2rem);\r\n  max-width: 44rem;\r\n  margin-inline: auto;\r\n  padding-block: 1rem ;\r\n  \r\n}\r\n\r\n.schedule-period {\r\n  \r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 0;\r\n  justify-content: space-between;\r\n\r\n  padding: 1.25rem;\r\n  width: 100%;\r\n  background-color: var(--bg-tertiary);\r\n  border-radius: 0.5rem;\r\n  \r\n}\r\n\r\n.period-heading {\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n  margin-inline: -1.25rem;\r\n  padding-inline: 1.25rem;\r\n  padding-bottom: 1rem;\r\n  border-bottom: 1px solid var(--bd-divisor);\r\n}\r\n\r\n.period-heading h2 {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 0.5rem;\r\n}\r\n\r\n.period-heading img {\r\n  width: 1rem;\r\n  height: 1rem;\r\n}\r\n\r\n.schedule-period-afternoon .period-heading img {\r\n  filter: sepia(1) saturate(3) hue-rotate(350deg) brightness(1.15);\r\n}\r\n\r\n.schedule-period-night .period-heading img {\r\n  filter: sepia(1) saturate(4) hue-rotate(5deg) brightness(1.2);\r\n}\r\n\r\n.appointments {\r\n  width: 100%;\r\n  list-style: none;\r\n}\r\n\r\n.appointments li {\r\n  display: grid;\r\n  grid-template-columns: 3.5rem minmax(0, 1.3fr) minmax(0, 1fr) auto;\r\n  align-items: center;\r\n  gap: 1rem;\r\n  padding-top: 2rem;\r\n  padding-bottom: 1rem;\r\n}\r\n\r\n.appointment-customer {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 0.3rem;\r\n  min-width: 0;\r\n}\r\n\r\n.appointment-customer strong {\r\n  color: var(--content-primary);\r\n  font: var(--tx-lb-small);\r\n  white-space: nowrap;\r\n}\r\n\r\n.appointment-customer span,\r\n.appointment-service {\r\n  color: var(--content-secondary);\r\n  font: var(--tx-p-small);\r\n  min-width: 0;\r\n}\r\n\r\n.appointments time {\r\n  color: var(--content-primary);\r\n  font: var(--tx-lb-small);\r\n}\r\n\r\n.remove-appointment {\r\n  border: 0;\r\n  background: transparent;\r\n  color: var(--content-secondary);\r\n  font: var(--tx-link);\r\n  cursor: pointer;\r\n  transition: color 150ms ease;\r\n}\r\n\r\n.remove-appointment:hover {\r\n  color: var(--content-primary);\r\n}\r\n\r\n.remove-appointment:focus-visible {\r\n  outline: 2px solid var(--bd-brand);\r\n  outline-offset: 3px;\r\n}\r\n\r\n.schedule > header {\r\n  /* o \">\" significa \"Filho direto\" */\r\n  max-width: 44rem;\r\n  width: 100%;\r\n\r\n  padding-block: 15px;\r\n  display: flex;\r\n  justify-content: space-between;\r\n  align-items: center;\r\n}\r\n\r\n.schedule-date {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 0.5rem;\r\n\r\n}\r\n\r\n.schedule-date input {\r\n\r\n  width: 170px;\r\n  height: 48px;\r\n\r\n  font: 400 16px/24px var(--font-inter);\r\n  color: var(--content-secondary);\r\n  background-color: var(--bg-official);\r\n  border: 1px solid var(--bd-primary);\r\n  border-radius: .5rem;\r\n\r\n  background-image: url(\"../assets/Calendar-Minimalistic--Streamline-Solar.png\");\r\n  background-repeat: no-repeat;\r\n  background-position: 0.75rem center;\r\n  background-size: 1.2rem;\r\n  padding-left: 2.25rem;\r\n}\r\n\r\n.schedule-date input::-webkit-calendar-picker-indicator {\r\n  opacity: 0;\r\n  cursor: pointer;\r\n}\r\n\r\n.date-picker {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 0.5rem;\r\n\r\n  position: relative;\r\n}\r\n\r\n.date-picker::after {\r\n\r\n  content: \"\";\r\n  position: absolute;\r\n  right: 0.92rem;\r\n  top: 40%;\r\n  width: 0.9rem;\r\n  height: 0.9rem;\r\n  background-image: url(\"../assets/Vector.png\");\r\n  background-repeat: no-repeat;\r\n  background-position: center;\r\n  background-size: contain;\r\n  pointer-events: none;\r\n  \r\n}\r\n\r\n.visually-hidden {\r\n  position: absolute;\r\n  width: 1px;\r\n  height: 1px;\r\n  padding: 0;\r\n  margin: -1px;\r\n  overflow: hidden;\r\n  clip: rect(0, 0, 0, 0);\r\n  white-space: nowrap;\r\n  border: 0;\r\n}\r\n\r\n.schedule > button {\r\n  align-self: flex-end;\r\n  padding: 0.75rem 1rem;\r\n  background-color: var(--bg-brand);\r\n  border: 0;\r\n  border-radius: 0.5rem;\r\n  font: 700 16px/24px var(--font-inter);\r\n  cursor: pointer;\r\n  margin-top: 10px;\r\n\r\n  transition: filter 150ms ease, box-shadow 150ms ease;\r\n}\r\n\r\n.schedule > button:hover {\r\n  filter: brightness(1.1);\r\n  box-shadow: 0 0 8px var(--bg-brand), 0 0 2px var(--bg-brand);\r\n}\r\n\r\n.schedule > button:active {\r\n  filter: brightness(1.1);\r\n  box-shadow: 0 0 8px var(--bg-brand), 0 0 2px var(--bg-brand);\r\n}\r\n\r\n.schedule > button:focus-visible {\r\n  outline: 5px solid var(--content-primary);\r\n  outline-offset: 5px;\r\n}\r\n\r\n@media (max-width: 640px) {\r\n  .schedule {\r\n    width: calc(100% - 1.25rem);\r\n  }\r\n\r\n  .schedule > header {\r\n    flex-direction: column;\r\n    align-items: flex-start;\r\n    gap: 1rem;\r\n  }\r\n\r\n  .schedule-heading p {\r\n    max-width: 22rem;\r\n  }\r\n\r\n  .schedule-date,\r\n  .date-picker {\r\n    width: 100%;\r\n  }\r\n\r\n  .schedule-date input {\r\n    width: 100%;\r\n  }\r\n\r\n  .appointments li {\r\n    grid-template-columns: 3.25rem minmax(0, 1fr) auto;\r\n    gap: 0.25rem 0.75rem;\r\n    padding-top: 1.25rem;\r\n  }\r\n\r\n  .appointments time {\r\n    grid-row: 1 / 3;\r\n  }\r\n\r\n  .appointment-customer {\r\n    grid-column: 2;\r\n  }\r\n\r\n  .appointment-service {\r\n    grid-column: 2;\r\n  }\r\n\r\n  .remove-appointment {\r\n    grid-column: 3;\r\n    grid-row: 1 / 3;\r\n  }\r\n\r\n  .schedule > button {\r\n    align-self: stretch;\r\n    width: 100%;\r\n  }\r\n}\r\n\r\n@media (max-width: 420px) {\r\n  .schedule-period {\r\n    padding-inline: 1rem;\r\n  }\r\n\r\n  .period-heading {\r\n    margin-inline: -1rem;\r\n    padding-inline: 1rem;\r\n  }\r\n\r\n  .appointments li {\r\n    grid-template-columns: 3rem minmax(0, 1fr);\r\n  }\r\n\r\n  .appointment-customer,\r\n  .appointment-service {\r\n    grid-column: 2;\r\n  }\r\n\r\n  .remove-appointment {\r\n    grid-column: 2;\r\n    grid-row: 3;\r\n    justify-self: start;\r\n  }\r\n\r\n  .schedule-date input {\r\n    height: 44px;\r\n  }\r\n}"],"sourceRoot":""}]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
