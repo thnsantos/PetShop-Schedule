@@ -41,7 +41,7 @@
       </div>
     </header>
 
-    <section class="schedule-period">
+    <section class="schedule-period" data-period="morning">
       <div class="period-heading">
         <h2>
           <img src="assets/Sun-Fog--Streamline-Solar.png" alt="">
@@ -67,7 +67,7 @@
       </ul>
     </section>
 
-    <section class="schedule-period schedule-period-afternoon">
+    <section class="schedule-period schedule-period-afternoon" data-period="afternoon">
       <div class="period-heading">
         <h2>
           <img src="assets/Cloud-Sun-4--Streamline-Solar.png" alt="">
@@ -116,7 +116,7 @@
       </ul>
     </section>
 
-    <section class="schedule-period schedule-period-night">
+    <section class="schedule-period schedule-period-night" data-period="night">
       <div class="period-heading">
         <h2>
           <img src="assets/Moon-Stars--Streamline-Solar.png" alt="">
@@ -141,8 +141,86 @@
       </ul>
     </section>
     
-    <button type="button">NOVO AGENDAMENTO</button>
+    <button id="new-appointment-button" type="button">NOVO AGENDAMENTO</button>
   </main>
+
+  <dialog class="appointment-dialog" id="appointment-dialog">
+    <form class="appointment-form" id="appointment-form">
+      <header class="appointment-form-header">
+        <div>
+          <h2>Agende um atendimento</h2>
+          <p>Preencha os dados do cliente para realizar o agendamento:</p>
+        </div>
+
+        <button class="appointment-dialog-close" type="button" aria-label="Fechar formulario">
+          <img src="./assets/Close-Small-Fill--Streamline-Rounded-Fill---Material-Symbols.png" alt="">
+        </button>
+      </header>
+
+      <label class="appointment-field">
+        <span>Nome do tutor</span>
+        <span class="appointment-input">
+          <img src="./assets/User--Streamline-Solar.png" alt="">
+          <input name="owner" type="text" placeholder="Helena Souza" required>
+        </span>
+      </label>
+
+      <label class="appointment-field">
+        <span>Nome do pet</span>
+        <span class="appointment-input">
+          <img src="./assets/Pet-Paw--Streamline-Core.png" alt="">
+          <input name="pet" type="text" placeholder="Cheddar" required>
+        </span>
+      </label>
+
+      <label class="appointment-field">
+        <span>Telefone</span>
+        <span class="appointment-input">
+          <img src="./assets/Phone--Streamline-Solar.png" alt="">
+          <input name="phone" type="tel" placeholder="(00) 00000-0000" required>
+        </span>
+      </label>
+
+      <label class="appointment-field">
+        <span>Descrição do serviço</span>
+        <span class="appointment-input">
+          <input name="service" type="text" placeholder="Banho e tosa" required>
+        </span>
+      </label>
+
+      <div class="appointment-form-row">
+        <label class="appointment-field">
+          <span>Data</span>
+          <span class="appointment-input appointment-date-input">
+            <img src="./assets/Calendar-Minimalistic--Streamline-Solar.png" alt="">
+            <input name="date" type="date" required>
+          </span>
+        </label>
+
+        <label class="appointment-field">
+          <span>Hora</span>
+          <span class="appointment-input appointment-time-input">
+            <img src="./assets/Clock-Circle--Streamline-Solar.png" alt="">
+            <select name="time" required>
+              <option value="09:00">09:00</option>
+              <option value="10:00">10:00</option>
+              <option value="11:00">11:00</option>
+              <option value="13:00">13:00</option>
+              <option value="14:00">14:00</option>
+              <option value="15:00">15:00</option>
+              <option value="16:00">16:00</option>
+              <option value="17:00">17:00</option>
+              <option value="18:00">18:00</option>
+              <option value="20:00">20:00</option>
+              <option value="21:00">21:00</option>
+            </select>
+          </span>
+        </label>
+      </div>
+
+      <button class="appointment-submit" type="submit">AGENDAR</button>
+    </form>
+  </dialog>
 </body>
 
 </html>
